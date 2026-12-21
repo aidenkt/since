@@ -20,6 +20,12 @@
 html, body, #root { height: 100%; }
 /* no rubber-band bounce at scroll edges, on the page or inside the grid */
 html, body { overscroll-behavior: none; }
+/* iPhone Safari fills its status bar with the page root's color: the demo banner's gray while it
+   tops the page, the paper below it. */
+html { background: var(--paper); }
+html:has(.demo-banner) {
+  background: linear-gradient(var(--paper), var(--paper)) bottom / 100% 160px no-repeat, var(--chrome);
+}
 
 body {
   margin: 0;
